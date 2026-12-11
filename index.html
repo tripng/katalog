@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Tema Undangan Website — Studio Invitato</title>
+<meta name="description" content="Katalog tema undangan website digital. Pilih tema, kirim data acara, undangan online Anda tayang dalam 24 jam.">
+<style>
+  :root{
+    --bg:#e9e8d4;
+    --ink:#1a1a1a;
+    --muted:#8b8b7a;
+    --line:rgba(26,26,26,.16);
+    --green:#3fe26b;
+    --cream-badge:#f5f3e7;
+    --tag:#1a1a1a;
+    --radius:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Helvetica Neue',Helvetica,Arial,'Segoe UI',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    top:-15vh;right:-10vw;
+    width:55vw;height:70vh;
+    background:radial-gradient(closest-side,rgba(244,240,200,.85),rgba(244,240,200,0));
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+  /* ---------- top bar ---------- */
+  .top{
+    border-bottom:1px solid var(--line);
+  }
+  .top-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:18px 0;flex-wrap:wrap;
+  }
+  .brand{
+    font-size:15px;font-weight:600;letter-spacing:.02em;text-decoration:none;color:var(--ink);
+    display:flex;align-items:center;gap:10px;
+  }
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--ink);display:inline-block}
+  .brand .dot.g{background:var(--green)}
+  .top-note{font-size:12px;color:var(--muted)}
+  .top-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- header ---------- */
+  header{padding:64px 0 24px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:18px;
+  }
+  .kicker::before{content:"";width:28px;height:1px;background:var(--ink);opacity:.4}
+  h1{
+    font-size:clamp(28px,4.6vw,54px);
+    line-height:1.08;letter-spacing:-.02em;font-weight:600;
+    max-width:16ch;
+  }
+  h1 em{font-style:normal;color:var(--muted)}
+  .lede{
+    margin-top:18px;max-width:52ch;
+    font-size:15px;line-height:1.65;color:#4a4a3f;
+  }
+  .lede b{font-weight:600;color:var(--ink)}
+
+  /* ---------- filters ---------- */
+  .filters{
+    position:sticky;top:0;z-index:20;
+    background:rgba(233,232,212,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .filters-inner{
+    display:flex;gap:8px;align-items:center;
+    padding:14px 0;flex-wrap:nowrap;overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .filters-inner::-webkit-scrollbar{display:none}
+  .pill{
+    flex:0 0 auto;
+    font:500 12.5px/1 inherit;
+    font-family:inherit;
+    padding:9px 16px;
+    border:1px solid rgba(26,26,26,.45);
+    border-radius:999px;
+    background:transparent;color:var(--ink);
+    cursor:pointer;white-space:nowrap;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .pill:hover{border-color:var(--ink);background:rgba(26,26,26,.05)}
+  .pill.active{background:var(--ink);color:#eceadb;border-color:var(--ink)}
+
+  /* ---------- grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px 24px;
+    padding:44px 0 8px;
+  }
+  .card{cursor:pointer;opacity:0;transform:translateY(14px);animation:rise .5s ease forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .thumb{
+    position:relative;border-radius:var(--radius);
+    overflow:hidden;aspect-ratio:4/5;
+    background:#d8d7c2;
+    box-shadow:0 1px 2px rgba(26,26,26,.06);
+  }
+  .thumb .frame{
+    width:100%;height:100%;display:block;
+  }
+  .thumb:hover .frame{transform:scale(1.03)}
+  .frame{transition:transform .45s ease}
+
+  .badges{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .badge{
+    font-size:11px;font-weight:500;letter-spacing:.01em;
+    padding:5px 10px;border-radius:999px;
+  }
+  .badge-day{background:rgba(245,243,231,.9);color:var(--ink);backdrop-filter:blur(3px)}
+  .badge-week{background:var(--green);color:#10290e}
+  .tags{position:absolute;bottom:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+  .tag{
+    font-size:11px;padding:4px 9px;border-radius:999px;
+    background:rgba(26,26,26,.78);color:#e8e6d8;
+    backdrop-filter:blur(3px);
+  }
+  .meta{padding-top:12px}
+  .meta h3{font-size:16.5px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+  .meta p{font-size:13px;color:var(--muted);margin-top:4px}
+  .meta p .price{color:var(--ink);font-weight:600}
+
+  /* ---------- worklist ---------- */
+  .worklist{padding:72px 0 0;border-top:1px solid var(--line);margin-top:56px}
+  .section-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .step h4{font-size:15px;font-weight:600;margin-bottom:8px}
+  .step h4 span{display:inline-block;width:22px;height:22px;border-radius:50%;border:1px solid var(--ink);
+    font-size:11px;line-height:20px;text-align:center;margin-right:8px;font-weight:500}
+  .step p{font-size:13.5px;line-height:1.6;color:#4a4a3f}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 40px}
+  .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot-note{font-size:12px;color:var(--muted)}
+  .foot-note b{color:var(--ink);font-weight:600}
+  .foot-wa{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:500;text-decoration:none;color:var(--ink);
+    border:1px solid rgba(26,26,26,.45);border-radius:999px;padding:9px 16px;
+    transition:background .18s,color .18s;
+  }
+  .foot-wa:hover{background:var(--ink);color:#eceadb}
+
+  .empty{padding:60px 0;text-align:center;color:var(--muted);font-size:14px;display:none}
+
+  @media (max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:640px){
+    .grid{grid-template-columns:repeat(2,1fr);gap:22px 16px}
+    .steps{grid-template-columns:1fr;gap:24px}
+    header{padding:44px 0 20px}
+    h1{font-size:clamp(26px,7.5vw,34px)}
+    .top-note{display:none}
+    .worklist{padding-top:52px}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#katalog"><span class="dot"></span>Studio&nbsp;Invitato<span class="dot g"></span></a>
+    <div class="top-note">Katalog tema undangan website — pesan via WhatsApp <a href="https://wa.me/6281234567890">+62 812-3456-7890</a></div>
+  </div>
+</div>
+
+<header class="wrap" id="katalog">
+  <div class="kicker">Katalog · Tema Undangan Website · 2027</div>
+  <h1>Undangan website yang <em>tamu ingin dibuka lagi</em>.</h1>
+  <p class="lede">Setiap tema sudah termasuk <b>countdown, peta lokasi, galeri, amplop digital, dan RSVP</b>. Pilih temanya, kirim data acara, undangan tayang dalam 24 jam. Tanpa aplikasi, cukup lewat tautan.</p>
+</header>
+
+<div class="filters">
+  <div class="wrap filters-inner" id="filterBar">
+    <button class="pill active" data-f="semua">Semua</button>
+    <button class="pill" data-f="favorit">Paling Dicari</button>
+    <button class="pill" data-f="premium">Premium</button>
+    <button class="pill" data-f="klasik">Klasik</button>
+    <button class="pill" data-f="islami">Islami</button>
+    <button class="pill" data-f="modern">Modern</button>
+    <button class="pill" data-f="floral">Floral</button>
+    <button class="pill" data-f="minimal">Minimalis</button>
+    <button class="pill" data-f="rustic">Rustik</button>
+    <button class="pill" data-f="lengkap">Fitur Terlengkap</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Belum ada tema di kategori ini.</div>
+
+  <section class="worklist">
+    <div class="section-kicker">Cara pesan — 3 langkah, selesai dalam 24 jam</div>
+    <div class="steps">
+      <div class="step"><h4><span>1</span>Pilih tema</h4><p>Buka katalog, klik tema yang cocok, lalu hubungi kami melalui WhatsApp dengan menyebut kode tema (contoh: INV-01).</p></div>
+      <div class="step"><h4><span>2</span>Kirim data acara</h4><p>Kirim nama kedua mempelai, tanggal (Sabtu, 13 Maret 2027), lokasi resepsi, foto, dan nomor rekening. Kami susun draftnya.</p></div>
+      <div class="step"><h4><span>3</span>Tayang &amp; sebar</h4><p>Maximal 24 jam tautan undangan aktif. Tinggal sebar ke grup keluarga dan teman — tamu bisa konfirmasi hadir langsung dari undangan.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-note"><b>Studio Invitato</b> — katalog tema undangan website. Update terakhir: 11 Desember 2026.</div>
+    <a class="foot-wa" href="https://wa.me/6281234567890?text=Halo,%20saya%20mau%20pesan%20undangan%20website" target="_blank" rel="noopener">Pesan via WhatsApp →</a>
+  </div>
+</footer>
+
+<script>
+const THEMES = [
+  {code:"INV-01", name:"Aurelia", cat:"klasik", tags:["Premium","Klasik"], badge:["Paling Dicari","Terlaris"], price:"Rp 150.000", old:"Rp 200.000", palette:["#f6f3ea","#d9c8a9","#8c7355","#3d2f22"], accent:"#8c7355", author:"Serif klasik · ornamen gold foil · save the date"},
+  {code:"INV-02", name:"Nyala", cat:"islami", tags:["Islami","Modern"], badge:["Paling Dicari"], price:"Rp 135.000", old:"Rp 175.000", palette:["#f2f6f4","#cfe0d6","#4f7d6b","#123528"], accent:"#4f7d6b", author:"Nuansa hijau · lafaz · kartu ucapan doa"},
+  {code:"INV-03", name:"Petit Jardin", cat:"floral", tags:["Floral","Modern"], badge:["Paling Dicari","Terlaris"], price:"Rp 150.000", old:"Rp 190.000", palette:["#fdf6f8","#f3d4de","#d89aab","#7d4a67"], accent:"#d89aab", author:"Watercolor floral · galeri polaroid · musik latar"},
+  {code:"INV-04", name:"Linea", cat:"minimal", tags:["Minimalis","Modern"], badge:["Fitur Terlengkap"], price:"Rp 160.000", old:"Rp 210.000", palette:["#f7f7f5","#e3e3de","#8f8f8a","#1c1c1a"], accent:"#8f8f8a", author:"Tipografi besar · animasi scroll · RSVP"},
+  {code:"INV-05", name:"Kirana", cat:"islami", tags:["Islami","Floral"], badge:["Paling Dicari"], price:"Rp 145.000", old:"Rp 185.000", palette:["#f4f1ea","#e0d6c3","#a5906f","#5b4a33"], accent:"#a5906f", author:"Ornamen geometri islami · countdown · live stream"},
+  {code:"INV-06", name:"Rustic Pine", cat:"rustic", tags:["Rustik","Floral"], badge:["Terlaris"], price:"Rp 140.000", old:"Rp 180.000", palette:["#f8f5ef","#e6dbc8","#b5a184","#6b5a41"], accent:"#b5a184", author:"Tekstur kraft · peta lokasi · buku tamu digital"},
+  {code:"INV-07", name:"Noir", cat:"modern", tags:["Modern","Premium"], badge:["Premium"], price:"Rp 175.000", old:"Rp 225.000", palette:["#efeeea","#d8d6cf","#6e6c65","#161512"], accent:"#6e6c65", author:"Dark mode elegan · video sinematik · amplop digital"},
+  {code:"INV-08", name:"Serene", cat:"klasik", tags:["Klasik","Minimalis"], badge:["Terlaris"], price:"Rp 130.000", old:"Rp 170.000", palette:["#fbfaf6","#eadfce","#c2b9a9","#6a6154"], accent:"#c2b9a9", author:"Serif lembut · save the date · QR check-in"},
+  {code:"INV-09", name:"Azure Bloom", cat:"floral", tags:["Floral","Premium"], badge:["Fitur Terlengkap"], price:"Rp 165.000", old:"Rp 215.000", palette:["#f3f7fb","#d7e5f2","#8fb3d9","#3c5f85"], accent:"#8fb3d9", author:"Biru lembut · animasi kelopak · galeri video"},
+  {code:"INV-10", name:"Tanah Air", cat:"rustic", tags:["Rustik","Islami"], badge:["Paling Dicari"], price:"Rp 150.000", old:"Rp 195.000", palette:["#f6f3ec","#ded4bd","#b3a284","#57472f"], accent:"#b3a284", author:"Motif batik · tradisi · adat · kartu doa"},
+  {code:"INV-11", name:"Mona", cat:"modern", tags:["Modern","Minimalis"], badge:["Terlaris"], price:"Rp 155.000", old:"Rp 200.000", palette:["#f9f8f4","#e8e2d6","#b8ac97","#4f4636"], accent:"#b8ac97", author:"Editorial dua kolom · foto mempelai · RSVP"},
+  {code:"INV-12", name:"Celeste", cat:"modern", tags:["Premium","Modern"], badge:["Fitur Terlengkap","Terlaris"], price:"Rp 185.000", old:"Rp 235.000", palette:["#f1f2f6","#d5d9e4","#9aa3bd","#2e3348"], accent:"#9aa3bd", author:"Gradien senja · animasi bintang · live stream"},
+];
+
+/* small preview thumbnails drawn with inline SVG — each theme gets its
+   own mini "mock-up" so the catalog works offline, no external images */
+function frame(t){
+  const [bg, mid, soft, deep] = t.palette;
+  const mono = t.cat === "minimal" || t.cat === "modern";
+  const ornament = t.cat === "islami"
+    ? '<path d="M60 128c0-12 10-22 22-22s22 10 22 22-10 22-22 22-22-10-22-22Zm14 0c0-4.5 3.5-8 8-8s8 3.5 8 8-3.5 8-8 8-8-3.5-8-8Z" fill="'+soft+'"/>'
+      +'<rect x="52" y="52" width="8" height="16" rx="4" fill="'+soft+'" opacity=".5"/>'
+      +'<rect x="140" y="52" width="8" height="16" rx="4" fill="'+soft+'" opacity=".5"/>'
+    : t.cat === "floral"
+      ? '<circle cx="47" cy="96" r="13" fill="'+soft+'"/><circle cx="60" cy="84" r="9" fill="'+soft+'" opacity=".7"/>'
+        +'<circle cx="129" cy="60" r="11" fill="'+soft+'" opacity=".8"/><circle cx="141" cy="72" r="7" fill="'+soft+'" opacity=".5"/>'
+        +'<path d="M38 148c20-6 40-6 60 0" stroke="'+soft+'" stroke-width="2" fill="none" opacity=".6"/>'
+      : t.cat === "rustic"
+        ? '<path d="M40 60c30 10 60 10 90 0" stroke="'+soft+'" stroke-width="2" fill="none" stroke-dasharray="5 7"/>'
+          +'<path d="M40 150c30-10 60-10 90 0" stroke="'+soft+'" stroke-width="2" fill="none" stroke-dasharray="5 7"/>'
+        : '<rect x="86" y="60" width="8" height="26" rx="4" fill="'+soft+'" opacity=".55"/>'
+          +'<rect x="86" y="130" width="8" height="26" rx="4" fill="'+soft+'" opacity=".55"/>';
+
+  const heading = mono
+    ? '<rect x="36" y="66" width="98" height="7" rx="3.5" fill="'+deep+'"/>'
+      +'<rect x="52" y="80" width="66" height="4" rx="2" fill="'+soft+'"/>'
+    : '<rect x="36" y="64" width="98" height="7" rx="3.5" fill="'+deep+'"/>'
+      +'<rect x="36" y="78" width="74" height="4" rx="2" fill="'+soft+'"/>';
+
+  return '<svg class="frame" viewBox="0 0 170 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pratinjau tema '+t.name+'">'
+    +'<rect width="170" height="212" fill="'+bg+'"/>'
+    +'<rect x="14" y="14" width="142" height="72" rx="8" fill="'+mid+'"/>'
+    +'<circle cx="52" cy="50" r="16" fill="'+soft+'" opacity=".45"/>'
+    +'<circle cx="118" cy="50" r="16" fill="'+soft+'" opacity=".45"/>'
+    +heading
+    +ornament
+    +'<rect x="36" y="112" width="98" height="6" rx="3" fill="'+deep+'" opacity=".85"/>'
+    +'<rect x="48" y="124" width="74" height="4" rx="2" fill="'+soft+'"/>'
+    +'<rect x="30" y="146" width="110" height="34" rx="7" fill="'+mid+'"/>'
+    +'<rect x="40" y="156" width="52" height="4" rx="2" fill="'+soft+'"/>'
+    +'<rect x="40" y="166" width="36" height="4" rx="2" fill="'+soft+'" opacity=".7"/>'
+    +'<circle cx="128" cy="163" r="7" fill="'+t.accent+'" opacity=".9"/>'
+    +'</svg>';
+}
+
+const BADGE_STYLE = {"Paling Dicari":"badge-week","Terlaris":"badge-week","Premium":"badge-day","Fitur Terlengkap":"badge-day"};
+
+const grid = document.getElementById("grid");
+const empty = document.getElementById("empty");
+
+function render(filter){
+  grid.innerHTML = "";
+  empty.style.display = "none";
+  let n = 0;
+  THEMES.forEach(function(t, i){
+    if(filter !== "semua" && t.cat !== filter && t.tags.indexOf(filter) === -1) return;
+    n++;
+    const card = document.createElement("article");
+    card.className = "card";
+    card.style.animationDelay = (n * 45) + "ms";
+    const badges = t.badge.map(function(b){
+      return '<span class="badge '+BADGE_STYLE[b]+'">'+b+'</span>';
+    }).join("");
+    const tagPills = t.tags.map(function(x){ return '<span class="tag">'+x+'</span>'; }).join("");
+    card.innerHTML =
+      '<div class="thumb">'+frame(t)
+      +'<div class="badges">'+badges+'</div>'
+      +'<div class="tags">'+tagPills+'<span class="tag">'+t.code+'</span></div>'
+      +'</div>'
+      +'<div class="meta"><h3>'+t.name+'</h3><p>'+t.price+' <s style="color:var(--muted)">'+t.old+'</s> · '+t.author+'</p></div>';
+    card.addEventListener("click", function(){
+      const msg = "Halo, saya mau pesan undangan website tema *"+t.name+"* ("+t.code+"). Bisa dibantu?";
+      window.open("https://wa.me/6281234567890?text="+encodeURIComponent(msg), "_blank");
+    });
+    grid.appendChild(card);
+  });
+  if(n === 0){ empty.style.display = "block"; }
+}
+
+const pills = document.querySelectorAll(".pill");
+pills.forEach(function(p){
+  p.addEventListener("click", function(){
+    pills.forEach(function(x){ x.classList.remove("active"); });
+    p.classList.add("active");
+    render(p.dataset.f);
+  });
+});
+
+render("semua");
+</script>
+</body>
+</html>
